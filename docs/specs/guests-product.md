@@ -11,13 +11,28 @@ Foundations first, while no feature is waiting on them. First the dependency upd
 repo (`chore/deps-update`, one PR per repo), then Renovate or Dependabot so updates keep arriving
 as small PRs. Then two tracks in parallel; both finish before `guests-zone.md`:
 
+**Update as much as possible first** (decided Dec 12, 2026): refactors that updates need get
+bigger the longer they wait, so they're done now even when they take extra steps. The dependency
+update PRs leave this backlog:
+- **React Compiler lint rules** (`web`, `fix/react-compiler-lint`): `eslint-plugin-react-hooks` 7
+  added five rules that flag 32 existing patterns (26 `set-state-in-effect`). They are off in
+  `eslint.config.mjs` until fixed. Fix every finding, turn the rules back on, then decide whether
+  to turn on the React Compiler itself (`reactCompiler: true`) as its own commit, with a browser
+  check.
+- **Blocked by the ecosystem, checked again right before `guests-zone.md`:** ESLint 10 (in `web`
+  and `landing`: eslint-plugin-react, jsx-a11y and import support only ESLint 9) and TypeScript 7
+  (typescript-eslint and eslint-config-next need TypeScript below 6.1). Taken as soon as the plugins
+  support them.
+- **Drizzle 1.0 latest** in auth-server (infra track, step 1).
+
 **Web track**
-1. **UI/UX quick wins**: a browser review of the main pages, done after web's dependency update is
-   merged (it reviews what ships), and implemented before `web-monorepo.md`: the move's
-   "screenshots must match" baseline is then the improved UI, and no web branch is open during the
-   `git mv`. Findings that need a design go to a backlog, designed later as Storybook proposals.
-2. [`web-monorepo.md`](web-monorepo.md).
-3. [`design-previews.md`](design-previews.md): Storybook in `apps/design`, Chromatic for approval;
+1. **React Compiler lint cleanup** (above), after web's dependency update is merged.
+2. **UI/UX quick wins**: a browser review of the main pages, done after the cleanup (it reviews
+   what ships), and implemented before `web-monorepo.md`: the move's "screenshots must match"
+   baseline is then the improved UI, and no web branch is open during the `git mv`. Findings that
+   need a design go to a backlog, designed later as Storybook proposals.
+3. [`web-monorepo.md`](web-monorepo.md).
+4. [`design-previews.md`](design-previews.md): Storybook in `apps/design`, Chromatic for approval;
    the design canvas is archived.
 
 **Infra track**
