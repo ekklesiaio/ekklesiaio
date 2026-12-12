@@ -24,6 +24,13 @@ update PRs leave this backlog:
   (typescript-eslint and eslint-config-next need TypeScript below 6.1). Taken as soon as the plugins
   support them.
 - **Drizzle 1.0 latest** in auth-server (infra track, step 1).
+- **SQLAlchemy 2.1** in members-api (`fix/sqlalchemy-2-1`; capped `<2.1` in `pyproject.toml` until
+  then). With 2.1: report conversations fail their resolved-columns check (`resolved_at` set to a
+  SQL expression isn't flushed with the UPDATE any more), `test_tenancy` uses
+  `Select.scalar_subquery().select()` which is gone, and about 24 new `ty` errors (Row typing).
+  Migration notes: https://docs.sqlalchemy.org/en/21/changelog/migration_21.html.
+- **Python 3.15** in members-api (after SQLAlchemy 2.1): `.python-version`, CI, the Dockerfile's
+  base image.
 
 **Web track**
 1. **React Compiler lint cleanup** (above), after web's dependency update is merged.
