@@ -118,8 +118,11 @@ step and no publishing tool.
 
 - `CLAUDE.md` *Specs and handoffs*: the design source of truth is the approved proposal stories and
   their Chromatic build; remove the canvas link and the pull/push flow.
-- Delete `.claude/skills/canvas-pull` and `canvas-push`; update `new-spec`, `build-spec` and
-  `browser-check` wording.
+- Delete `.claude/skills/canvas-pull` and `canvas-push`; update the wording in `.claude/skills/`
+  `new-spec`, `build-spec` and `browser-check`, and in `.agents/skills/` `build-spec`,
+  `browser-check`, `pr-review-swarm` and `copilot-pr-review-swarm`; drop `design-canvas` from the
+  repo lists in `.claude/skills/sync-main` and `workspace-status` (`hooks/register.tsx`). After
+  the step, `grep -rn "canvas" .claude .agents CLAUDE.md README.md` finds only history.
 
 ## Later (not in this spec)
 

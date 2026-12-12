@@ -12,7 +12,7 @@ reports, conversations and dashboards as member groups.
 **Status:** implemented and merged in all three repos (Oct 23, 2026): auth-server PR #29,
 membership-management PR #49, staff-app PR #80. Creating guest groups and guests stays off until
 `GUEST_GROUPS_ENABLED` is on. *(Updated by `guests-foundation.md`: moves `guests` ownership to
-`guests-api` with UUID IDs and keeps a slim read-only projection in `members-api`.)*
+`guests-api`, keeping the integer guest IDs, with a read-only copy in `members-api`.)*
 
 - **Depends on:** `small-group-reports.md` (*reports rule N*), `small-group-leader-access.md`
   (*access rule N*), `roles-and-permissions.md` (*permissions rule N*), `groups-dashboard.md`,

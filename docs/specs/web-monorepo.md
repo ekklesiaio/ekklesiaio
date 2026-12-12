@@ -60,7 +60,7 @@ means any breakage comes from the move, and "looks and works exactly as before" 
    it later is cheap.
 6. **The menu is data in `packages/ui`.** `packages/ui/navigation.ts` defines today's menu (label
    key, href, required permission, icon); the sidebar renders whichever menu it's given. Both zones
-   will need the Members menu (`guests-zone.md` rule 9), which is why it's shared data and not app
+   will need the Members menu (`guests-zone.md` rule 10), which is why it's shared data and not app
    code. `packages/ui` never imports from an app.
 7. **Messages are split by owner.** `packages/ui/messages/{en,es}.json` holds the shell's keys;
    each app has its own `messages/` for its pages. Each app's `i18n/request.ts` merges the two.

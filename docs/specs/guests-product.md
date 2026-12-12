@@ -193,7 +193,8 @@ what a church hasn't turned on.
   report, later a self check-in. Reports count all of them. Guest group attendance reaches
   guests-api as events from membership-management.
 - **Events between services:** an outbox in guests-api, delivered over internal HTTP at first
-  and moved to SNS/SQS in `infra` Phase 11 behind one interface (`guests-foundation.md` rule 11).
+  and moved to SNS/SQS in a later `infra` step behind one interface (`guests-foundation.md`
+  rule 11).
 - **Phone number is the key for duplicates** (stored as E.164, `+505…`): a returning guest who goes
   to the table again is matched, not created twice. Phone screens open `tel:` links.
 - **The first screens are for volunteers on phones:** a fast welcome-table form, and a spotting

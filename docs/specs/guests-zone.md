@@ -183,5 +183,6 @@ sign-in) on their own, before `guests-foundation.md` moves guest data to `guests
 ## Later (not in this spec)
 
 - Moving guest data to `guests-api`: `guests-foundation.md`.
-- `app.ekklesiaio.com` with a redirect from `members.ekklesiaio.com`: `infra` Phase 11.
+- `app.ekklesiaio.com` with a redirect from `members.ekklesiaio.com`: a later `infra` step (after
+  the Guests foundation; not in the roadmap yet).
 - A search across products (members and guests).

@@ -96,8 +96,8 @@ members-api to guests-api; the cutover is split into expand and contract.
     delivers it to members-api's `POST /internal/guest-events` with `X-Internal-Token`, retrying with
     backoff (1 s doubling to 5 min, then every 5 min; `status = 'failed'` after 24 h, logged as an
     error). The consumer is idempotent: it applies an event only when `updatedAt` is newer than its
-    copy's. The publisher sits behind one `EventTransport` interface, so `infra` Phase 11 swaps HTTP
-    for SNS/SQS in one adapter.
+    copy's. The publisher sits behind one `EventTransport` interface, so a later `infra` step (after
+    this spec; not in the roadmap yet) swaps HTTP for SNS/SQS in one adapter.
 12. **Deactivation closes open guest group periods.** On `guest.deactivated`, members-api updates
     its copy to `inactive`, ends any open `small_group_members` row for the guest with
     `left_at = church_today()` and `left_reason = 'guest_inactive'` (`inactive-guests.md` rule 5),
@@ -287,6 +287,11 @@ members-api to guests-api; the cutover is split into expand and contract.
 - `apps/guests` picks the backend by permission: with `guests:all`, guests-api for the guest and
   members-api's `members-context` endpoints for group data; without it, members-api for both.
   The pages render the same JSON either way.
+- **`/guests/new`** (today it sends an optional `smallGroupId` to members-api's `POST /guests`,
+  which this spec removes): with a guest group selected, it submits through members-api's
+  `POST /small-groups/{smallGroupId}/guests` (`{ newGuest: { … } }`, which writes through to
+  guests-api and opens the group period; members-api checks `smallGroups:manageMembers` as
+  today); with no group, it calls guests-api's `POST /guests` (`guests:create` + `guests:all`).
 - Members-only and Guests-only churches: group columns and the group timeline are omitted when the
   church doesn't have `members`.
 - `apps/guests` env: `GUESTS_API_URL`. A `503 guests_unavailable` shows the existing error state.
@@ -327,4 +332,5 @@ members-api to guests-api; the cutover is split into expand and contract.
 - `guests-events.md`: membership-process classes and events, invitations, attendance.
 - `membership-applications.md`: public application forms, faith documents, rate limits and spam
   protection, approval, guest → member (`left_reason = became_member`).
-- `infra` Phase 11: SNS/SQS behind `EventTransport`, `app.ekklesiaio.com`, runtime renames.
+- A later `infra` step (after this spec; Phase 11 and its runtime renames are done by then):
+  SNS/SQS behind `EventTransport`, `app.ekklesiaio.com`.
