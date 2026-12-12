@@ -1,10 +1,52 @@
 # Guests product (planning notes)
 
-**Status:** product overview (Dec 11, 2026). Split into four specs — start with
-[`guests-foundation.md`](guests-foundation.md) (drafted Dec 11, 2026), followed by
-`guests-assimilation.md`, `guests-events.md` and `membership-applications.md`. Builds on
+**Status:** product overview (Dec 11, 2026; specs re-split Dec 12, 2026). Builds on
 `multi-tenancy.md` (rules 19–20: a product is a set of permissions a church turns on; one
-auth-server and one account for every product).
+auth-server and one account for every product). The notes below are the history of the decisions;
+the specs hold the rules.
+
+## Before the Guests specs (decided Dec 12, 2026)
+
+Foundations first, while no feature is waiting on them:
+
+1. **Dependency updates** in every repo (`chore/deps-update`, one PR per repo), then Renovate or
+   Dependabot so updates keep arriving as small PRs. auth-server's Drizzle moves to the latest
+   release; guests-api starts on the same version.
+2. **UI/UX quick wins** in `web`, from a browser review of the main pages.
+3. **A replacement for the design canvas** (being decided): previews that any agent can edit and
+   that are approved by link, needed before `guests-zone.md`'s design step.
+4. **`infra` Phase 9**: CloudWatch alarms (ALB 5xx, unhealthy targets, RDS CPU and storage).
+5. **`infra` Phase 11, Terraform**, before Phase 10: the Guests specs add the first new AWS
+   resources since Phase 8, and Phase 11 rebuilds everything under the new names. Built in the
+   console first, they would be built twice. The GitHub OIDC role is a Phase 11 module.
+6. **`infra` Phase 10, CD**: deploy workflows against the Terraform-built, renamed resources.
+
+From then on, each spec's `infra` step is Terraform, and its deploy goes through CD. The Guests
+specs name today's runtime names (`staff-app`, `membership-management`); after Phase 11 read them
+as the new ones.
+
+## The specs, in order
+
+No rush to ship; the priority is to get it right, so each spec is small, deploys on its own and
+changes one thing at a time.
+
+| # | Spec | What it changes | Visible to users |
+| --- | --- | --- | --- |
+| 1 | [`web-monorepo.md`](web-monorepo.md) | `web/` becomes a pnpm workspace (`apps/members`, `packages/ui`) | No |
+| 2 | [`guests-zone.md`](guests-zone.md) | `apps/guests` under `/guests` (multi-zones), the `guests` product, the switcher, `assimilationLeader`; guest data still in members-api | Switcher, for churches with both products |
+| 3 | [`guests-foundation.md`](guests-foundation.md) | `guests-api` owns guests; members-api keeps a read-only copy; expand/contract cutover | No |
+| 4 | `guests-assimilation.md` (to write) | Welcome table, Sunday attendance, reports, follow-up log, volunteer roles | Yes: what Petra asked for |
+| 5 | `guests-events.md` (to write) | Membership-process classes and events | Yes |
+| 6 | `membership-applications.md` (to write) | Public application, faith documents, guest → member | Yes |
+
+**Decided Dec 12, 2026** (reviewing the first draft of Foundation, which did 1–3 at once):
+- **Split** so each piece can fail on its own and be rolled back on its own.
+- **Guest ids stay integers** with their current values: no change to the 11 members-api tables
+  that point to a guest, and no id mapping at the cutover.
+- **Synchronous calls go one way** (members-api → guests-api). Guest group leaders keep using
+  members-api, which checks their scope and calls guests-api; guests-api's own routes are only for
+  `guests:all`. Events go the other way through the outbox.
+- **Expand, then contract**: the cutover drops nothing; the old columns go in a later release.
 
 ## The product (Luis's notes, Dec 11, 2026)
 
@@ -28,7 +70,8 @@ Guests who join a small group are already handled in members management (guest s
 
 ## The decision: fold into members management, or a separate product
 
-Leaning: a separate product, a **NestJS API** and its own **Next.js front-end**.
+**Decided:** a separate product, a **NestJS API** and its own **Next.js front-end** (a second zone
+in the `web` workspace).
 
 For a separate product:
 - Neither front-end nor back-end grows too many features; elders don't get one huge menu, and the
@@ -66,7 +109,7 @@ would add ~$37 more. Neither is needed. Without a separate front-end (API only) 
 membership-management (`guests` table, guest groups, reports, timeline, inactive status). A guests
 service must **own** guests, or there are two guest records per person. So the Guests product means
 moving guest records out of membership-management: the guests service owns the guest,
-membership-management keeps only a reference (string id, no FK, as with `members.user_id`) for guest
+membership-management keeps only a read-only copy (same integer id, name and status) for guest
 groups and reports, kept in sync by events (membership-management already has an outbox). The
 guest → member hand-off (an approved application creates a member) is the main cross-service flow.
 
@@ -117,8 +160,8 @@ what a church hasn't turned on.
 - **Attendance has a source:** a welcome-table volunteer, an usher spotting people, a guest group
   report, later a self check-in. Reports count all of them. Guest group attendance reaches
   guests-api as events from membership-management.
-- **Events between services:** membership-management's outbox already exists; publishing to
-  SNS/SQS costs pennies at this volume and is the natural NestJS microservices exercise.
+- **Events between services:** an outbox in guests-api, delivered over internal HTTP at first
+  and moved to SNS/SQS in `infra` Phase 11 behind one interface (`guests-foundation.md` rule 11).
 - **Phone number is the key for duplicates** (stored as E.164, `+505…`): a returning guest who goes
   to the table again is matched, not created twice. Phone screens open `tel:` links.
 - **The first screens are for volunteers on phones:** a fast welcome-table form, and a spotting
@@ -140,8 +183,8 @@ staff-app/                (the repo; could be renamed, GitHub keeps a redirect)
 The apps import `@ekklesiaio/ui` as `"workspace:*"`: it's the folder next to them, never published,
 never versioned. A change to it is seen by both apps in the same commit.
 
-**CI/CD does not have to build and deploy both.** CI/CD isn't built yet
-(`management-infra` Phase 10), so this goes into it from the start:
+**CI/CD does not have to build and deploy both.** CI runs checks today; deploys are still manual
+(`infra` Phase 10), so this goes into them from the start (`web-monorepo.md` rules 9–10):
 - One workflow per app, with **path filters**: the guests workflow runs on `apps/guests/**`,
   `packages/**`, `pnpm-lock.yaml` and its Dockerfile; the members one likewise. A change in one app
   builds and deploys only that app.
@@ -177,13 +220,13 @@ never versioned. A change to it is seen by both apps in the same commit.
   opens the right product, and the switcher follows. Landing after sign-in: the last product used.
 - **Shared across products:** the user menu, church switcher, the bell (notifications from both),
   and later a search over people that finds members and guests.
-- **Open:** the guest detail page. Members today has a Guests page for guest groups; with the Guests
-  product on, it should link to the guests zone's guest page instead of having its own.
-- To draw on the canvas before the spec.
+- **The guest detail page lives only in the guests zone** (`guests-zone.md` rule 5); Members links
+  to it. For a Members-only church the guests zone shows the Members menu (rule 10).
+- Drawn on the canvas before `guests-zone.md`'s web step.
 
-## Repo names (decided Dec 11, 2026)
+## Repo names (decided and done Dec 11, 2026)
 
-Done before moving guests. The repos move to a GitHub organization **`ekklesiaio`** with short
+Done before moving guests. All steps below are finished. The repos move to a GitHub organization **`ekklesiaio`** with short
 names (GitHub redirects the old URLs after a transfer and a rename):
 
 | Now (`Luis-Palacios/…`) | New (`ekklesiaio/…`) |
