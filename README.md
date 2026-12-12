@@ -71,6 +71,7 @@ is the one place its status is kept, so it isn't repeated here.
 | [Multi-tenancy](docs/specs/multi-tenancy.md) | Ministries and churches, roles per church, Row Level Security, products |
 | [Guests product](docs/specs/guests-product.md) | Overview and order of the Guests specs below |
 | [Web monorepo](docs/specs/web-monorepo.md) | `web/` as a pnpm workspace (`apps/members`, `packages/ui`), no visible change |
+| [Design previews](docs/specs/design-previews.md) | Storybook (`apps/design`) + Chromatic replace the design canvas |
 | [Guests zone](docs/specs/guests-zone.md) | `apps/guests` under `/guests`, `guests` product, product switcher, `assimilationLeader` |
 | [Guests product — Foundation](docs/specs/guests-foundation.md) | `guests-api` (NestJS, RLS) owns guests; `members-api` keeps a read-only copy |
 

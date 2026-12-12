@@ -7,19 +7,28 @@ the specs hold the rules.
 
 ## Before the Guests specs (decided Dec 12, 2026)
 
-Foundations first, while no feature is waiting on them:
+Foundations first, while no feature is waiting on them. First the dependency updates in every
+repo (`chore/deps-update`, one PR per repo), then Renovate or Dependabot so updates keep arriving
+as small PRs. Then two tracks in parallel; both finish before `guests-zone.md`:
 
-1. **Dependency updates** in every repo (`chore/deps-update`, one PR per repo), then Renovate or
-   Dependabot so updates keep arriving as small PRs. auth-server's Drizzle moves to the latest
-   release; guests-api starts on the same version.
-2. **UI/UX quick wins** in `web`, from a browser review of the main pages.
-3. **A replacement for the design canvas** (being decided): previews that any agent can edit and
-   that are approved by link, needed before `guests-zone.md`'s design step.
-4. **`infra` Phase 9**: CloudWatch alarms (ALB 5xx, unhealthy targets, RDS CPU and storage).
-5. **`infra` Phase 11, Terraform**, before Phase 10: the Guests specs add the first new AWS
+**Web track**
+1. **UI/UX quick wins**: a browser review of the main pages, done after web's dependency update is
+   merged (it reviews what ships), and implemented before `web-monorepo.md`: the move's
+   "screenshots must match" baseline is then the improved UI, and no web branch is open during the
+   `git mv`. Findings that need a design go to a backlog, designed later as Storybook proposals.
+2. [`web-monorepo.md`](web-monorepo.md).
+3. [`design-previews.md`](design-previews.md): Storybook in `apps/design`, Chromatic for approval;
+   the design canvas is archived.
+
+**Infra track**
+1. **Drizzle 1.0 latest** in auth-server (`drizzle-kit up` on the snapshots; no new migration),
+   so guests-api starts on the same version.
+2. **`infra` Phase 9**: CloudWatch alarms (ALB 5xx, unhealthy targets, RDS CPU and storage).
+3. **`infra` Phase 11, Terraform**, before Phase 10: the Guests specs add the first new AWS
    resources since Phase 8, and Phase 11 rebuilds everything under the new names. Built in the
    console first, they would be built twice. The GitHub OIDC role is a Phase 11 module.
-6. **`infra` Phase 10, CD**: deploy workflows against the Terraform-built, renamed resources.
+4. **`infra` Phase 10, CD**: deploy workflows against the Terraform-built, renamed resources,
+   using whatever layout `web` has by then (the monorepo's path filters if it has landed).
 
 From then on, each spec's `infra` step is Terraform, and its deploy goes through CD. The Guests
 specs name today's runtime names (`staff-app`, `membership-management`); after Phase 11 read them
@@ -33,6 +42,7 @@ changes one thing at a time.
 | # | Spec | What it changes | Visible to users |
 | --- | --- | --- | --- |
 | 1 | [`web-monorepo.md`](web-monorepo.md) | `web/` becomes a pnpm workspace (`apps/members`, `packages/ui`) | No |
+| 1b | [`design-previews.md`](design-previews.md) | Storybook (`apps/design`) + Chromatic replace the design canvas | No |
 | 2 | [`guests-zone.md`](guests-zone.md) | `apps/guests` under `/guests` (multi-zones), the `guests` product, the switcher, `assimilationLeader`; guest data still in members-api | Switcher, for churches with both products |
 | 3 | [`guests-foundation.md`](guests-foundation.md) | `guests-api` owns guests; members-api keeps a read-only copy; expand/contract cutover | No |
 | 4 | `guests-assimilation.md` (to write) | Welcome table, Sunday attendance, reports, follow-up log, volunteer roles | Yes: what Petra asked for |
@@ -222,7 +232,7 @@ never versioned. A change to it is seen by both apps in the same commit.
   and later a search over people that finds members and guests.
 - **The guest detail page lives only in the guests zone** (`guests-zone.md` rule 5); Members links
   to it. For a Members-only church the guests zone shows the Members menu (rule 10).
-- Drawn on the canvas before `guests-zone.md`'s web step.
+- Designed as a Storybook proposal, approved in Chromatic, before `guests-zone.md`'s web step.
 
 ## Repo names (decided and done Dec 11, 2026)
 

@@ -8,7 +8,7 @@ sign-in) on their own, before `guests-foundation.md` moves guest data to `guests
 
 **Status:** drafted (Dec 12, 2026).
 
-- **Depends on:** `web-monorepo.md` (done and deployed), `infra` Phases 10 and 11 (Terraform and
+- **Depends on:** `web-monorepo.md` and `design-previews.md` (done), `infra` Phases 10 and 11 (Terraform and
   CD, `guests-product.md` *Before the Guests specs*), `multi-tenancy.md` (rules 19–20:
   products), `roles-and-permissions.md`, `guest-small-groups.md`, `inactive-guests.md`.
   Overview: `guests-product.md`.
@@ -19,16 +19,17 @@ sign-in) on their own, before `guests-foundation.md` moves guest data to `guests
 - **Branch name in every repo:** `feature/guests-zone`.
 - **Permissions:** no new resource or action. `productOf` maps a resource to a **list** of products;
   new product `guests`; new church role `assimilationLeader`.
-- **Design:** Staff App canvas (https://claude.ai/artifact/PLs9gdHVcigkRSAWJrsKs1), new page
-  **"Guests product"**: the product switcher in the sidebar (desktop) and the header (mobile),
-  and the Guests zone sidebar. **Approved before the `web` step starts.**
+- **Design:** Storybook proposal `web/apps/design/proposals/guests-zone/` (`design-previews.md`
+  rule 13): the product switcher in the sidebar (desktop) and the header (mobile), and the Guests
+  zone sidebar, with the session fixtures for each role in rules 11–12. **Approved in Chromatic
+  before the `web` step starts**; that step turns the proposal into `packages/ui` components.
 
 ## Implementation order
 
 1. **`auth-server`**: multi-product `productOf`, the `guests` product, `assimilationLeader`, CLI
    `set-church-products`. Small and on its own.
 2. **`web`** (can run in parallel with step 1: the contract below fixes the product names, the role
-   name and the session shape, which doesn't change; needs the approved canvas page):
+   name and the session shape, which doesn't change; needs the proposal approved in Chromatic):
    1. `apps/guests` with the guest pages moved from `apps/members`, local forwarding, cross-zone
       links. Members-only churches work as today.
    2. The `guests` product in the shell: product menus, switcher, landing, `ekk_product` cookie.

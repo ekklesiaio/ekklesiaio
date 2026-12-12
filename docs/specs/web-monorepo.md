@@ -81,9 +81,9 @@ means any breakage comes from the move, and "looks and works exactly as before" 
     `apps/members/**`, `packages/**`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, the root
     `package.json` and itself, and runs today's checks for the members app and `packages/ui`
     (tests, `tsc --noEmit`, eslint, tokens check). `guests-zone.md` adds `ci-guests.yml` the same
-    way. Phase 10's CD lands before this spec (`guests-product.md`, *Before the Guests specs*):
-    this spec moves the members deploy workflow to `deploy-members.yml` with the same path filters
-    and the new Dockerfile path.
+    way. Deploys: if `infra` Phase 10's CD has landed, this spec moves the members deploy workflow
+    to `deploy-members.yml` with the same path filters and the new Dockerfile path; if not, deploys
+    stay manual (`ecs/deploy.sh`) and Phase 10 writes the workflows for this layout.
 11. **Hooks and agent config follow the move.** `.githooks`, `.claude/hooks` (lint after edit),
     `.claude/skills` and the `CLAUDE.md`/`AGENTS.md`/`GEMINI.md` paths and commands are updated in
     stage 1.1. The workspace's `/servers` skill and `/browser-check` start the app the same way
