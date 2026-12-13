@@ -45,60 +45,71 @@ Sequential: step 2 builds what step 1 approves. No other repo.
 3. **The highlighted item** stays the one whose `href` is the longest match for the path
    (`/care/calendar` highlights *Care calendar*, not *Care*).
 4. **The drawer below 1024 px** shows the same list.
+5. **Every item has an icon**, so the rail keeps one left edge (critique F13). The eight links that
+   were group children (*Report status*, *People to check on*, *Leader activity*, *Prayer &
+   follow-up*, *My activity*, *Reports*, *Users*, *Staff access*) get Heroicons outline icons,
+   picked on the canvas in step 1; the items that have one keep it.
 
 ### The menu
 
-5. **Admin and elder** (`smallGroups: all`):
+6. **Admin and elder** (`smallGroups: all`):
    - (no label) **For you** (`/`) · **Conversations** · **Care** · **Care calendar** · **Prayer**
    - **This week:** **Report status** · **People to check on** · **Leader activity** ·
      **Prayer & follow-up**
    - **People:** **Members** · **Guests** (church setting `guestGroups`) · **Small groups**
      (`/groups`) · **Reports** (`/groups/reports`)
    - **Admin:** **Users** (`member: update`) · **Staff access** (`/dashboard/staff`)
-6. **Leaders and deacons** (`smallGroups: view` without `all`):
+7. **Leaders and deacons** (`smallGroups: view` without `all`):
    - (no label) **My groups** (`/`) · **Conversations** · **Care** · **Care calendar** · **Prayer**
    - **This week:** **People to check on** · **Prayer & follow-up** · **My activity**
    - **People:** **Small groups** · **Reports**
    (They hold no `members: all` or `guests: all`, so *Members* and *Guests* don't show, as today.
    No *Admin* section.)
-7. **No small group access:** a single **Home** item (`/`), plus whatever else their permissions
+8. **No small group access:** a single **Home** item (`/`), plus whatever else their permissions
    show, as today.
-8. **Kept as today:** *Care calendar* stays its own item right after *Care* (`care.md` rule 55,
+9. **Kept as today:** *Care calendar* stays its own item right after *Care* (`care.md` rule 55,
    not reopened); *Prayer* comes after them (`prayer-requests.md` rule 22); the badges (Conversations,
    Care) and the unread dot don't change; *My activity* is the leader's last *This week* item
    (`insights.md` rule 31).
-9. **Supersedes** the menu shape in `for-you.md` rules 1–2 and the *under Dashboard* placement in
+10. **Supersedes** the menu shape in `for-you.md` rules 1–2 and the *under Dashboard* placement in
    `insights.md` rules 12, 30 and 31. The routes and the pages don't change.
 
 ### Labels (English / Spanish)
 
-10. | Key | Before | After |
+11. | Key | Before | After |
     |---|---|---|
     | Section: this week | (none) | **This week** / **Esta semana** |
     | Section: people | (none) | **People** / **Personas** |
     | Section: admin | (none) | **Admin** / **Administración** |
-    | `/groups` | List / Lista | **Small groups** / **Grupos pequeños** |
+    | `Nav.groups`: the `/groups` item, its tab title and `groupsBreadcrumb` | Groups / Grupos | **Small groups** / **Grupos pequeños** |
     | Home for no small group access, and the breadcrumb root | Dashboard / Panel | **Home** / **Inicio** |
 
-    The *Dashboard* / *Panel* and *Access* / *Acceso* group labels go. Tab titles follow the menu
-    labels (`/groups` becomes *Small groups*). Other labels don't change.
-11. **Section label style:** 12px, semibold, `text-muted-on-dark`, sentence case (not uppercase),
+    `Nav.groupsList` (*List* / *Lista*) goes: the item uses `Nav.groups`. The *Dashboard* / *Panel*
+    and *Access* / *Acceso* group labels go. Tab titles follow the menu labels. Other labels don't
+    change.
+12. **Section label style:** 12px, semibold, `text-muted-on-dark`, sentence case (not uppercase),
     aligned with the item text, 16px above the section's first item and 4px below the label. The
     rail's other styles don't change.
 
 ## Contracts
 
 - **`web`**: `NavItem` loses `items` (and `NavChildItem` goes); it keeps `requires`, `unless` and
-  `feature`, and gains `section?: "week" | "people" | "admin"` (absent = the top section). Where a
-  role-specific item has a twin for the other role (the home item, *People to check on*, *Prayer &
-  follow-up*), the leader's carries `unless: { smallGroups: ["all"] }`, as the leaders' group does
-  today. `getVisibleNavItems()` returns a flat list; the sidebar
+  `feature`, and gains `section?: "week" | "people" | "admin"` (absent = the top section). `icon`
+  stays required; `NavIconName` grows by the eight icons of rule 5. *People to check on* and
+  *Prayer & follow-up* are one entry each with `requires: { smallGroups: ["view"] }` (admins and
+  elders hold `view` too), so the This week order is *Report status* (`all`) · *People to check on*
+  (`view`) · *Leader activity* (`all`) · *Prayer & follow-up* (`view`) · *My activity* (`view`,
+  `unless: { smallGroups: ["all"] }`, or full roles would get a link to a 404). The home items:
+  *For you* (`all`), *My groups* (`view`, `unless: all`), *Home* (`unless: view`), as today.
+  `getVisibleNavItems()` returns a flat list; the sidebar
   groups consecutive items by `section` and renders the label from the `Nav` namespace
   (`sectionWeek`, `sectionPeople`, `sectionAdmin`). The role-specific home is one item per role
   (`dashboardForYou`, `dashboardMyGroups`, `dashboard`), chosen by the same checks as today.
   `Disclosure` leaves the sidebar. No new client namespace (`Nav` already ships).
-- **`design-canvas`**: `Sidebar` tweak `nav` (`groups` | `sections`); `ShellPreview` passes it
-  through.
+- **`design-canvas`**: `Sidebar` tweak `nav` (`groups` | `sections`), and its `user` tweak gains
+  `none` (no small group access: Home, Conversations and whatever else that role shows).
+  `ShellPreview` gains `user` and `nav` props and passes both through (today it hardcodes
+  `user="admin"`).
 - No events, payloads, routes, flags or migrations.
 
 ## Later (not in this spec)
