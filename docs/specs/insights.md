@@ -15,7 +15,8 @@ two read-only pages built from data we already store:
   only their own (*My activity*). No ranking: this is for encouragement, and a base for gamification
   later.
 
-**Status:** done (December 5, 2026), every part merged:
+**Status:** done (December 5, 2026), every part merged (the *under Dashboard* placement in
+rules 12, 30 and 31 is superseded by `nav-regrouping.md`: the items move to *This week*):
 
 | Part | Merged |
 | --- | --- |
