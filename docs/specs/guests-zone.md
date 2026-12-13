@@ -97,7 +97,7 @@ sign-in) on their own, before `guests-foundation.md` moves guest data to `guests
     is `guests` when the active church has `guests`, else `members` (for a Members-only church the
     guest pages are part of Members, as today). Everywhere else it is `members`. The sidebar shows
     only the current product's menu (both menus are data in `@ekklesiaio/ui`).
-    - **Members menu**: today's menu (as `nav-regrouping.md` leaves it). Its *Guests* item is shown only when the church **doesn't**
+    - **Members menu**: today's menu. Its *Guests* item is shown only when the church **doesn't**
       have the `guests` product (then guests belong to the Guests menu).
     - **Guests menu** (this spec): *Guests* (`/guests`). `guests-assimilation.md` adds more.
 11. **The switcher shows only to people with more than one product.** For the active church: the

@@ -8,8 +8,6 @@ route with only the reports.
 **Status:** done (Dec 3, 2026), merged: design-canvas PR #8, staff-app PR #122. auth-server and
 membership-management: no change. The details live in code and in
 `staff-app/docs/design/FOR-YOU.md`; this file keeps the decisions.
-The menu shape in rules 1–2 is superseded by `nav-regrouping.md` (flat list with sections).
-
 - **Depends on:** `groups-dashboard.md`, `prayer-follow-up.md`, `church-wide-no-meeting.md`,
   `report-conversations.md`, `care.md`.
 - **No new permission.** For you and Report status both need `smallGroups: all`.

@@ -69,7 +69,7 @@ is the one place its status is kept, so it isn't repeated here.
 | [Prayer requests](docs/specs/prayer-requests.md) | Prayer requests as records: from reports or on their own, status, answers, the Prayer page |
 | [Remove the legacy SQL Server DB](docs/specs/remove-legacy-db.md) | Drop the `assimilation` DB, the Applications page and `membershipApplications` |
 | [Multi-tenancy](docs/specs/multi-tenancy.md) | Ministries and churches, roles per church, Row Level Security, products |
-| [Nav regrouping](docs/specs/nav-regrouping.md) | The rail as one flat list under *This week*, *People* and *Admin* |
+| [Nav regrouping](docs/specs/nav-regrouping.md) | **Won't do.** The rail as one flat list under *This week*, *People* and *Admin* |
 | [Guests product](docs/specs/guests-product.md) | Overview and order of the Guests specs below |
 | [Web monorepo](docs/specs/web-monorepo.md) | `web/` as a pnpm workspace (`apps/members`, `packages/ui`), no visible change |
 | [Design previews](docs/specs/design-previews.md) | Storybook (`apps/design`) + Chromatic replace the design canvas |

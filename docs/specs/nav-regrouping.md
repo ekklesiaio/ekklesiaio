@@ -7,7 +7,12 @@ leader needs two clicks to reach *Reports*. This spec replaces the collapsible g
 list under short section labels, so nothing is hidden and every page is one click away. From the
 shell critique of Dec 13, 2026 (findings F8 and F9).
 
-**Status:** drafted (Dec 13, 2026).
+**Status:** won't do (Dec 13, 2026). Step 1's boards (design-canvas PR #21, closed unmerged)
+showed the cost of showing everything: an admin's rail became 16 links under 3 labels, more than
+fits the rail, and it read as too many options. The boards were taken off the canvas and web was
+never started. The rail keeps today's collapsible groups, and `web-monorepo.md` and `guests-zone.md`
+move today's menu. Critique findings F8 and F9 stay open; a fix should show fewer links, not more.
+The rest of this file is the cancelled proposal, kept for the record.
 
 - **Depends on:** `for-you.md`, `insights.md`, `care.md` (rule 55), `prayer-requests.md`
   (rule 22), `roles-and-permissions.md`. The shell from web PR #148 (the church card heads the rail).
