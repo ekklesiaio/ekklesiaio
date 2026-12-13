@@ -7,6 +7,15 @@ the specs hold the rules.
 
 ## Before the Guests specs (decided Dec 12, 2026)
 
+**Status (Dec 12, 2026, end of day).** Next: web track step 3 (`web-monorepo.md`) and infra
+track step 3 (Phase 11). Done and deployed: the dependency updates (auth-server #51, members-api
+#99, web #142, landing #18), React Compiler lint cleanup (web #144), Drizzle rc.6 (auth-server #53),
+the deploy follow-ups (web #143 route-cache fix, auth-server #52 migrate log), Phase 9 alarms
+(infra #41). Done, **not deployed yet**: UI/UX quick wins (web #145, #146; staff-app only, no
+migration). Still open from this section: Renovate or Dependabot (not set up), and the blocked and
+members-api items in the backlog below. Deploy records and AWS state: `infra/DEPLOYMENT-ROADMAP.md`
+("Running in prod" at the top).
+
 Foundations first, while no feature is waiting on them. First the dependency updates in every
 repo (`chore/deps-update`, one PR per repo), then Renovate or Dependabot so updates keep arriving
 as small PRs. Then two tracks in parallel; both finish before `guests-zone.md`:
@@ -14,16 +23,15 @@ as small PRs. Then two tracks in parallel; both finish before `guests-zone.md`:
 **Update as much as possible first** (decided Dec 12, 2026): refactors that updates need get
 bigger the longer they wait, so they're done now even when they take extra steps. The dependency
 update PRs leave this backlog:
-- **React Compiler lint rules** (`web`, `fix/react-compiler-lint`): `eslint-plugin-react-hooks` 7
-  added five rules that flag 32 existing patterns (26 `set-state-in-effect`). They are off in
-  `eslint.config.mjs` until fixed. Fix every finding, turn the rules back on, then decide whether
-  to turn on the React Compiler itself (`reactCompiler: true`) as its own commit, with a browser
-  check.
+- ~~**React Compiler lint rules**~~ **Done** (web #144, deployed Dec 12): 32 findings fixed, the five
+  rules on as errors, one justified `eslint-disable` (`report-flow.tsx`, restoring the device copy).
+  The React Compiler itself stays off: if tried, `compilationMode: "annotation"` on the big report
+  and care forms first, with a browser check (the Tiptap editor is the risk).
 - **Blocked by the ecosystem, checked again right before `guests-zone.md`:** ESLint 10 (in `web`
   and `landing`: eslint-plugin-react, jsx-a11y and import support only ESLint 9) and TypeScript 7
   (typescript-eslint and eslint-config-next need TypeScript below 6.1). Taken as soon as the plugins
   support them.
-- **Drizzle 1.0 latest** in auth-server (infra track, step 1).
+- ~~**Drizzle 1.0 latest**~~ **Done** (auth-server #53, 1.0.0-rc.6, deployed Dec 12).
 - **SQLAlchemy 2.1** in members-api (`fix/sqlalchemy-2-1`; capped `<2.1` in `pyproject.toml` until
   then). With 2.1: report conversations fail their resolved-columns check (`resolved_at` set to a
   SQL expression isn't flushed with the UPDATE any more), `test_tenancy` uses
@@ -33,19 +41,30 @@ update PRs leave this backlog:
   base image.
 
 **Web track**
-1. **React Compiler lint cleanup** (above), after web's dependency update is merged.
-2. **UI/UX quick wins**: a browser review of the main pages, done after the cleanup (it reviews
-   what ships), and implemented before `web-monorepo.md`: the move's "screenshots must match"
-   baseline is then the improved UI, and no web branch is open during the `git mv`. Findings that
-   need a design go to a backlog, designed later as Storybook proposals.
+1. ~~**React Compiler lint cleanup**~~ **Done** (web #144).
+2. ~~**UI/UX quick wins**~~ **Done, not deployed** (web #145: page titles, the PressResponder
+   warning, route skeletons, tap targets below `md`, tab-strip fades, table widths, wording; #146:
+   shared zoned date helpers, care calendar chip tooltips). Deploy before `web-monorepo.md` starts,
+   so the move's "screenshots must match" baseline is what runs in prod. Left for later (need a
+   decision or design, Storybook proposals once `design-previews.md` lands):
+   - The shell's logo loader (`app/(app)/loading.tsx`) still shows on routes whose link wasn't
+     prefetched (`/users`, in a collapsed sidebar group; `/notifications` sometimes). A generic
+     skeleton there would fix it everywhere; it's a design call.
+   - No unsaved-changes guard on the member, guest, group, prayer and care forms (browser-level
+     `beforeunload` first; in-app links need an interceptor).
+   - `/users/me` showed "Miembro #1" with no email for an account linked to another member
+     locally: check whether it's local data or a bug.
+   - The reports filter's `RangeCalendar` nav buttons are 24 px (HeroUI's own).
 3. [`web-monorepo.md`](web-monorepo.md).
 4. [`design-previews.md`](design-previews.md): Storybook in `apps/design`, Chromatic for approval;
    the design canvas is archived.
 
 **Infra track**
-1. **Drizzle 1.0 latest** in auth-server (`drizzle-kit up` on the snapshots; no new migration),
-   so guests-api starts on the same version.
-2. **`infra` Phase 9**: CloudWatch alarms (ALB 5xx, unhealthy targets, RDS CPU and storage).
+1. ~~**Drizzle 1.0 latest**~~ **Done** (auth-server #53; notes for guests-api in
+   `guests-foundation.md`, "Why Drizzle").
+2. ~~**`infra` Phase 9**: CloudWatch alarms~~ **Done** (infra #41: SNS topic `ekklesiaio-prod-alarms`
+   and 11 alarms, `monitoring/create-alarms.sh`; Phase 11 imports them). Phase 9's structured JSON
+   logs are still open.
 3. **`infra` Phase 11, Terraform**, before Phase 10: the Guests specs add the first new AWS
    resources since Phase 8, and Phase 11 rebuilds everything under the new names. Built in the
    console first, they would be built twice. The GitHub OIDC role is a Phase 11 module.

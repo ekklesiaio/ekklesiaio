@@ -130,7 +130,14 @@ members-api to guests-api; the cutover is split into expand and contract.
   stable release) needs raw SQL in migrations for most of them, so its schema would describe half the
   database. Prisma 8 covers most of them but was a release candidate with a new schema format
   (`contract.prisma`). Revisit Prisma for a later service whose schema is ordinary relations, once
-  Prisma 8 is stable. Env: `GUESTS_DATABASE_URL` (`guests_app`), `GUESTS_MIGRATION_DATABASE_URL`
+  Prisma 8 is stable. **Version** (from auth-server's upgrade, Dec 12, 2026): `drizzle-orm` and
+  `drizzle-kit` pinned exactly to the same release as auth-server (1.0.0-rc.6 then), upgraded
+  together. Snapshots are format 10 (`drizzle-kit up` converts older ones). rc.6 has no
+  `.concurrently()` on indexes, and all pending migrations run in one transaction, so a
+  `CREATE INDEX CONCURRENTLY` needs its own handling. Generate the first migrations early and read
+  the SQL (RLS policies, identity columns, the trigram index), since that is where Drizzle's output
+  needs checking. Copy auth-server's `src/migrate.ts` (advisory lock, `lock_timeout`, and the log
+  of applied migrations). Env: `GUESTS_DATABASE_URL` (`guests_app`), `GUESTS_MIGRATION_DATABASE_URL`
   (`guests_owner`), `AUTH_SERVER_URL`, `JWT_ISSUER`, `JWT_AUDIENCE`, `MEMBERS_API_URL` (event
   delivery only), `INTERNAL_API_TOKEN`, `PORT`.
 - **Health:** `GET /health/live` → `200 { "status": "ok" }` (no DB, used by compose and ECS);
