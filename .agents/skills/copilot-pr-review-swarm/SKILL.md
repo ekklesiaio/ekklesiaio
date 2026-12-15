@@ -21,8 +21,7 @@ or approving a PR.
    repo roster with the user and keep it current. Starting candidates from the
    workspace `README.md` are the workspace, `auth-server`,
    `members-api`, `web`, `infra`, and `landing` (all in the `ekklesiaio`
-   GitHub organization). Include `design-canvas` only when relevant and agreed.
-   Resolve each repo's actual GitHub identity; do not assume a local checkout or
+   GitHub organization). Resolve each repo's actual GitHub identity; do not assume a local checkout or
    access. Report inaccessible or missing repos instead of silently omitting them.
 2. List open PRs for each selected repo with a read-only GitHub tool or `gh`,
    following pagination and checking errors, limits, and truncation. If a

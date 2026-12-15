@@ -4,7 +4,7 @@ description: Prepare the local stack and check the staff app in Chrome via the s
 argument-hint: "[handoff or what to check]"
 ---
 
-Browser checks run through the `scout` worker in `/swarm` (`gemini-4-hydrogen-medium` / Hydrogen) or a `browser-verifier` subagent (`define_subagent` with `EnableMCPTools: true`), **never** by calling Chrome tools in the main session. This skill prepares the stack, defines the check brief, and records what was found.
+Browser checks run through the `scout` worker in `/swarm` (`gemini-4-hydrogen-medium` / Hydrogen) or a `browser-verifier` subagent (`define_subagent` with `EnableMCPTools: true`), **never** by calling Chrome tools in the main session. This skill prepares the stack, defines the check brief, and records what was found. Browser checks cover user flows (sign-in, saving, navigation between zones) while Chromatic covers component visuals; drop screenshot comparisons already covered by a Storybook story.
 
 ## 1. Stack Preparation (Main Session / Coordinator)
 1. Run `/servers` (`status`). Start what's missing (this session's processes only). `web` must be on the branch under test.

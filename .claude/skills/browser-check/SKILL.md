@@ -6,6 +6,8 @@ argument-hint: "[handoff or what to check]"
 
 Browser checks go through the `browser-verifier` agent (it runs on Sonnet), never Chrome tools in the
 main session. This skill gets the stack ready, writes the agent's prompt and records what it found.
+Browser checks cover user flows (sign-in, saving, navigation between zones) while Chromatic covers
+component visuals; drop screenshot comparisons already covered by a Storybook story.
 
 **Stack**
 1. `/servers status`. Start what's missing (this session's processes only). web must be on the

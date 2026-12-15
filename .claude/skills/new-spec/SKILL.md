@@ -19,7 +19,7 @@ contracts between services and the implementation order; handoffs and code come 
    - Title, two or three sentences on what and why.
    - **Status** (drafted, date), **Depends on**, **Repo handoffs** (paths per the workspace
      `CLAUDE.md`), **Branch name in every repo** (`feature/<slug>`), permissions (new or none),
-     **Design** (canvas page, or why none).
+     **Design** (proposal stories in `web/apps/design/proposals/<slug>/` approved in Chromatic, or why none).
    - **Implementation order**, one step per repo, and which steps can run in parallel: only when
      this spec fixes the contract between them (template names and fields, route shapes). Say it.
    - **Rules (decided, don't reopen)**, numbered, grouped by topic, including every answer from step 2.

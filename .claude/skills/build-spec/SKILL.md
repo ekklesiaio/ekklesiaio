@@ -21,7 +21,9 @@ repo. If the tool isn't there, carry on without it.
   it's clean on an up-to-date `main`. Pick up where it stands.
 - Group the repos into waves. A repo starts once the repos it builds on are **merged**, or alongside
   them when the spec fixes the contract between them (template names and fields, route shapes). A
-  repo that needs another's real output (routes, API types) waits for that merge.
+  repo that needs another's real output (routes, API types) waits for that merge. Specs with a
+  design wait for their proposal stories (`web/apps/design/proposals/<slug>/`) to be approved in
+  Chromatic before the `web` step implements them.
 - Show the plan (waves, what each repo does, what blocks what) and ask once whether to push and open
   each repo's PR on its own after review passes, or to ask each time. Report it to the mod.
 

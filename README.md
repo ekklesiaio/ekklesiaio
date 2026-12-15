@@ -12,7 +12,6 @@ by this repo's `.gitignore`.
 | `auth-server/` | Node better-auth service: users, sessions, roles, invites | `git@github.com:ekklesiaio/auth-server.git` |
 | `infra/` | Deployment roadmap and infra | `git@github.com:ekklesiaio/infra.git` |
 | `landing/` | Public landing page and waitlist | `git@github.com:ekklesiaio/landing.git` |
-| `design-canvas/` | Git mirror of the Staff App design canvas (`/canvas-pull`, `/canvas-push`) | `git@github.com:ekklesiaio/design-canvas.git` |
 
 Until Dec 11, 2026 these were `staff-app`, `membership-management`, `management-infra`,
 `ekklesiaio-landing` and `members-management-workspace` under `Luis-Palacios`; older docs use those
@@ -29,7 +28,6 @@ git clone git@github.com:ekklesiaio/members-api.git
 git clone git@github.com:ekklesiaio/auth-server.git
 git clone git@github.com:ekklesiaio/infra.git
 git clone git@github.com:ekklesiaio/landing.git
-git clone git@github.com:ekklesiaio/design-canvas.git
 ```
 
 Then follow each repo's own README / `CLAUDE.md` for installing and running it.

@@ -17,8 +17,6 @@ organization (see `README.md`):
   Own DB, separate from members-api's.
 - `infra/`: local Docker Compose stack mirroring AWS, and `DEPLOYMENT-ROADMAP.md`.
 - `landing/`: public landing page and waitlist (ekklesiaio.com).
-- `design-canvas/`: git mirror of the design canvas below (boards as `.dc.html`, `canvas.json`).
-  Not a service; any agent may edit it per its `AGENTS.md`, only Claude Code pulls and pushes.
 - Planned: `guests-api` (NestJS) and a guests front-end (`docs/specs/guests-product.md`).
 
 **Old names.** Until Dec 11, 2026 the repos were `staff-app`, `membership-management`,
@@ -52,10 +50,7 @@ services and task definitions. The Python package stays `membership_management`.
   (from `HANDOFF-TEMPLATE.md`), `members-api/docs/<FEATURE>-API-HANDOFF.md`,
   `auth-server/docs/<FEATURE>-HANDOFF.md`. Stage by stage, one reviewable commit per stage, on a
   feature branch, progress log at the top.
-- Design source of truth for the staff app: Claude Design canvas "ekklesiaio Staff App"
-  (https://claude.ai/artifact/PLs9gdHVcigkRSAWJrsKs1). It is viewed and approved there, and
-  changed and kept in history in `design-canvas/`: `/canvas-pull` before editing, edit on a branch,
-  `/canvas-push` to show it on the canvas, merge the PR once approved.
+- Design source of truth for the staff app: Storybook (`web/apps/design`, `pnpm design`) and Chromatic (`docs/specs/design-previews.md`). Designs for unbuilt features live as proposal stories under `web/apps/design/proposals/<spec-slug>/`, approved in Chromatic UI Review before implementation; visual changes on PRs are verified in Chromatic UI Tests.
 - A spec is done when its stages are ticked in each repo's progress log. Then trim the detail that
   now lives in code, and keep only decisions in `docs/specs/`.
 
