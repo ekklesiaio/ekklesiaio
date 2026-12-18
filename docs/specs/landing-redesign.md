@@ -44,6 +44,7 @@ stage 1 (copy) next.
    local seed data (confirmed not real people), never an invented mockup. The names on them are
    example data (decision 9).
 6. **Real people, with permission.** Approved: naming Ministerio Cristiano Petra, Petra Managua
+   (full name *Iglesia Bíblica Petra Managua*, decision 16)
    and Petra Carretera Sur (Pastor Hamilton confirmed Carretera Sur on Dec 18); a quote from Pastor Hamilton; testimonials from small-group leaders
    with real names and photos; photos of Luis and Petra groups. **One exists:** Francisco
    Morraz's message about the elders' follow-up (in `landing/PRODUCT.md`, used in section 3 once
@@ -91,6 +92,10 @@ stage 1 (copy) next.
     plain, and no other italic tails are added.
 15. **Three header links,** in page order: *Nuestra historia* · *Para líderes* · *Para pastores*.
     No *Cómo funciona*: the hero already shows how it works.
+16. **The church's full name on first mention.** *Iglesia Bíblica Petra Managua*, as the church's
+    own site gives it, the first time the church appears on the page (the hero line and the
+    founder story); *Petra* after that. In English the name stays in Spanish. The founder story's
+    current "Iglesia Petra, en Managua" (`story.p1`, `story.p3`) changes in the copy step.
 
 ## The page, top to bottom
 
@@ -101,8 +106,9 @@ at 768 and 1024px in both languages.
 **Hero (first viewport).**
 - H1 kept: *"Ve lo que sucede más allá del domingo."* / *"See what's happening beyond Sunday."*
   Only *del domingo.* / *beyond Sunday.* is italic, at weight 400 (decision 14).
-- One plain line instead of the pill badge: *En uso en Petra Managua* (the exact wording is
-  Luis's call).
+- One plain line instead of the pill badge (decision 16): *Nació en la Iglesia Bíblica Petra
+  Managua, donde se usa cada semana.* / *Born at Iglesia Bíblica Petra Managua, where it's used
+  every week.* One line on a computer, two on a phone.
 - One short lead naming both levels: reporting on Tuesday night reminds the leader who hasn't
   come and what they were praying for; on Wednesday the elders see where they're needed.
 - The phone screen carries the *Datos de ejemplo* caption (decision 9).
@@ -116,7 +122,7 @@ at 768 and 1024px in both languages.
 - Below 768px: H1, lead, form, then the phone, then the three steps. No row of links.
 
 **1 · Nuestra historia: where this came from.** The founder story, now second on the page: Iglesia
-Petra, ten years as a leader and elder, the WhatsApp/Excel/Docs reports, Acts 6. Set as a signed
+Bíblica Petra Managua (full name, decision 16), ten years as a leader and elder, the WhatsApp/Excel/Docs reports, Acts 6. Set as a signed
 first-person letter with a photo slot (Luis, or a Petra group). The headline comes from the
 story's own content, not a slogan. The current Problem section's content stays, rewritten with
 mercy and folded in here: in many churches reports don't get sent, follow-up slips and someone
@@ -197,8 +203,7 @@ reports" and "Weekly insights" cards. Eyebrow labels on at most two sections.
   group or home (decision 9).
 - **From Luis** (each one fills a slot; none blocks the release): photos of Luis and of a Petra
   group meeting; Pastor Hamilton's quote; leaders' testimonials with names and photos, with
-  written permission for each (Francisco Morraz's first), kept privately; confirmation of the
-  Petra wording in the hero.
+  written permission for each (Francisco Morraz's first), kept privately.
 
 ## Implementation order
 
@@ -206,7 +211,7 @@ reports" and "Weekly insights" cards. Eyebrow labels on at most two sections.
    the top of `docs/design/BRAND.md` → *Marketing*: "Under revision, see
    `docs/specs/landing-redesign.md`", so no one builds from the pill eyebrow, floating mockups and
    alternating bands it prescribes today. (The hero form, the italic and the header links were
-   settled on Dec 18: decisions 13 to 15.)
+   settled on Dec 18: decisions 13 to 15, and the Petra line: decision 16.)
 1. **`landing`: copy first.** Spanish copy for every section, then English, in
    `messages/{es,en}.json`, as new keys beside the old ones (decision 10). Include `meta.title`,
    `meta.description` and `og.subline` (they still say "Reportes de grupos pequeños…" with em
@@ -248,7 +253,6 @@ reports" and "Weekly insights" cards. Eyebrow labels on at most two sections.
 
 ## Open decisions
 
-- The exact hero line about Petra.
 - Where Matthew 9:37–38 appears, if quoted: in the founder letter beside Acts 6, or as the close
   above the final form ("pray earnestly to the Lord of the harvest to send out laborers"). One
   place only, with each translation named and its copyright notice shown (RVR1960 in Spanish;
