@@ -72,8 +72,9 @@ services and task definitions. The Python package stays `membership_management`.
   branch is `feature/<slug>` from `docs/specs/<slug>.md`, the same name in every repo it touches;
   `chore/` covers docs, roadmap, deps, Docker, CI and Claude config. One branch per feature per repo:
   follow-ups go on it before the merge, or on `fix/<slug>-<what>` after. A Claude Code hook blocks
-  other names in Claude Code sessions; for other tools (Claude Duet), `web` and `auth-server` check them
-  in `.githooks/pre-push`, and each repo's `CLAUDE.md` states the rule.
+  other names in Claude Code sessions, and `.agents/hooks/branch-name.mjs` does the same in Antigravity
+  (workspace, `web`, `auth-server`, `members-api`); for other tools (Claude Duet), `web` and
+  `auth-server` check them in `.githooks/pre-push`, and each repo's `CLAUDE.md` states the rule.
 - **Merging**: PRs merge by fast-forward from the terminal (`/sync-main merge`), not GitHub's button, so
   the hashes in handoff progress logs stay the ones on `main`. Squash and rebase are off on GitHub.
 - Change files with Edit/Write, not shell scripts (`python3 -c`, `sed -i`, heredocs): the lint hooks
