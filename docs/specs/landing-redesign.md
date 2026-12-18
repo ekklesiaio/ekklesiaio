@@ -15,9 +15,10 @@ stage 1 (copy) next.
 - **Product truth:** `landing/PRODUCT.md` (written Dec 17) and `web/PRODUCT.md`. They say what
   can be claimed, what is next (Guests) and what is planned (AI).
 - **Repos and branches:** `landing` (the page) and `web` (the brand guide's Marketing section
-  only). No API or auth change. The plan merges as docs (`landing` `feature/landing-redesign`
-  and this spec); the build then lands in small PRs to `landing` `main` at a hidden preview page
-  (decision 10).
+  only). No API or auth change. This spec merges on its own. In `landing`, `feature/landing-redesign`
+  (PR #24) stays open until the redesign is done: each stage is a small PR into it, and it merges
+  to `main` once at the end (decision 10). The `landing` files this spec cites (`PRODUCT.md`,
+  `docs/LANDING-REDESIGN.md`) live on that branch until then.
 - **Handoff:** `landing/docs/LANDING-REDESIGN.md`: progress log, the Dec 17 critique findings
   (F1–F21) and how to resume.
 - **Also in this PR's siblings:** `landing/PRODUCT.md` (new) and `web/PRODUCT.md` (the
@@ -71,10 +72,12 @@ stage 1 (copy) next.
    none matches a real Petra group, person or home, and each screen carries a small *Datos de
    ejemplo* / *Example data* caption. No screen is framed as a real church's report ("Así
    reporta un líder…", not "un líder de Petra Managua").
-10. **Hidden preview page.** The new page is built at `/[locale]/preview`, with `noindex` and
-    left out of the sitemap, in small PRs to `main`, each with its own Vercel preview. Old and
-    new message keys live side by side; the last PR moves the page to `/[locale]` and deletes the
-    old sections and keys.
+10. **Small PRs into the branch.** The new page is built on `landing` `feature/landing-redesign`,
+    which stays open until the redesign is done (Luis, Dec 18). Each stage is a small PR into it,
+    with its own Vercel preview; the branch merges to `main` once, at the end, so the live page
+    doesn't change before then. No hidden preview route. Old and new message keys live side by
+    side while sections are rebuilt; the last stage deletes the old sections and keys. (This
+    replaces the hidden `/[locale]/preview` page decided earlier the same day.)
 11. **Screenshots after the pending step.** The "update what's pending" report step ships before
     the new page. Screenshots are taken once it is in production, the hero shows it, and the
     page presents it as built (section 2), not as coming. If it slips, it stays in section 4 as
@@ -154,8 +157,8 @@ and a day. The leader starts it and stays in it:
 2. Wednesday: it appears in *Oración y seguimiento*; copy it to the church's WhatsApp group.
 3. Wednesday: *Para ti* shows the week line and *Personas para contactar*.
 4. Thursday: an elder asks the leader in a conversation; the leader gets a push and an email and
-   replies. Every update on a report, conversation or care log notifies the other side, which is
-   what keeps follow-up moving. **Francisco Morraz's quote sits here** (with his permission): the
+   replies. Submitting a report, sharing a care entry with the elders, or posting in a report or
+   care-log conversation notifies the other side, which is what keeps follow-up moving. **Francisco Morraz's quote sits here** (with his permission): the
    elders' follow-up helped him, and conversations are more fluid and on time.
 5. Thursday: the elder logs care; the person is marked as contacted.
 6. Next Tuesday: filing the next report, the leader is asked for an update on that request.
@@ -208,7 +211,7 @@ reports" and "Weekly insights" cards. Eyebrow labels on at most two sections.
 
 ## Implementation order
 
-0. **Before stage 1.** Merge the plan (landing PR #24 and this spec). In `web`, add one line at
+0. **Before stage 1.** Merge this spec (landing PR #24 stays open as the build branch). In `web`, add one line at
    the top of `docs/design/BRAND.md` → *Marketing*: "Under revision, see
    `docs/specs/landing-redesign.md`", so no one builds from the pill eyebrow, floating mockups and
    alternating bands it prescribes today. (The hero form, the italic and the header links were
@@ -217,21 +220,24 @@ reports" and "Weekly insights" cards. Eyebrow labels on at most two sections.
    `messages/{es,en}.json`, as new keys beside the old ones (decision 10). Include `meta.title`,
    `meta.description` and `og.subline` (they still say "Reportes de grupos pequeños…" with em
    dashes, F11), and carry `story.stewardship` and `story.nameNote` (added Dec 17) into section 1.
+   Split `es.json` `hero.titleEm` (today *más allá del domingo.*) so only *del domingo.* is
+   italic (decision 14); `en.json` already has *beyond Sunday.*
    **Luis approves the copy before layout starts.**
-2. **`landing`: preview route, hero and header.** The hidden `/[locale]/preview` page (`noindex`,
-   not in the sitemap), then the hero and header. Screens are placeholders sized like the final
+2. **`landing`: hero and header,** in a PR into `feature/landing-redesign`. The header fits on one
+   line at 768px with the logo, three links, the EN/ES switcher and the button; if not, the links
+   show from 1024px and `scroll-padding-top` is rechecked. Screens are placeholders sized like the final
    screenshots until stage 4.
-3. **`landing`: sections 1 to 4 and the closing form.** One PR per section, each with its Vercel
-   preview.
+3. **`landing`: sections 1 to 4 and the closing form.** One PR per section into the branch, each
+   with its Vercel preview.
 4. **`landing`: screenshots.** Once the "update what's pending" step is in production (decision
    11): capture, crop, convert, both languages (`SCREENS.md`).
-5. **`landing`: finish and swap.**
+5. **`landing`: finish and merge.**
    - Check against the acceptance checks below.
    - Update the OG image and the social images in `web/docs/design/brand/social/` if the hero
      text or badge changes; the confirmation email uses the same single form phrase (F15).
    - Update `docs/DESIGN.md` and `CLAUDE.md`.
-   - Move the page to `/[locale]`; delete the old sections, their keys and the preview route.
-     Old anchors (`#how-it-works`, `#features`, `#ai-insights`) go with them; shared links with
+   - Delete the old sections and their keys, then merge `feature/landing-redesign` (PR #24) to
+     `main`. Old anchors (`#how-it-works`, `#features`, `#ai-insights`) go with them; shared links with
      them land at the top of the page.
 6. **`web`: brand guide.** Rewrite `docs/design/BRAND.md` → *Marketing* to match what shipped.
    Tokens only if stage 5 found a reason to change one.
@@ -249,7 +255,7 @@ reports" and "Weekly insights" cards. Eyebrow labels on at most two sections.
   written permission on file.
 - A Playwright smoke test (listed as a follow-up in `landing/CLAUDE.md`): both forms submit on a
   preview, header links land on real sections, `/es` and `/en` render.
-- After launch: note `waitlist_submit` counts per `source` (hero, cta) before the swap and compare
+- After launch: note `waitlist_submit` counts per `source` (hero, cta) before the branch merges and compare
   four weeks after. Custom events need the Vercel Pro plan; check it's on.
 
 ## Open decisions
@@ -258,5 +264,5 @@ reports" and "Weekly insights" cards. Eyebrow labels on at most two sections.
   above the final form ("pray earnestly to the Lord of the harvest to send out laborers"). One
   place only, with each translation named and its copyright notice shown (RVR1960 in Spanish;
   the English translation is still to choose).
-- Whether `docs/design/landing-page.dc.html` (the old approved design) is archived or kept as
+- Whether `landing/docs/design/landing-page.dc.html` (the old approved design) is archived or kept as
   history.
