@@ -15,7 +15,7 @@ You never edit, commit, push, or switch branches; use `git show`, `git diff`, `g
    - Progress log: every `[x]` stage has a hash, and the hash is on the branch, or on `main` once merged (`git merge-base --is-ancestor`). PRs merge by fast-forward, so a missing hash is a finding (an old rebase merge, or a branch rebased without updating its log): name it and its copy on `main`.
    - The repo's own `CLAUDE.md` / `AGENTS.md` conventions (i18n keys in `en` and `es`, tokens, ruff/biome, migrations reviewed).
    - **Correctness**, reading the changed code itself: transactions (one commit for one logical change, nothing half-written on an error), races and locking, error paths and status codes, input validation, authorization on every new route or action, secrets or personal data in logs or emails, and anything left behind (debug output, dead code, a placeholder comment the change should have replaced). Only report what you can point at with a concrete failing case.
-4. Report, most important first, **under 30 lines**:
+4. Report, most important first, **as briefly as the findings allow** (the main session triages from it):
    - Findings: `file:line` — what's wrong — the case that fails or what the spec says — severity (`blocker`: wrong behaviour or a broken contract; `fix`: should change before the PR; `nit`).
    - What the next repo must know (names, shapes, deviations), in a form `/next-session` can paste.
    - Stale hashes and leftover branches.
