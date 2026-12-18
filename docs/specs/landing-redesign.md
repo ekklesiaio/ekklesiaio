@@ -30,8 +30,9 @@ stage 1 (copy) next.
    a new visual identity is out of scope. (A look round was run and cancelled for this reason.)
 2. **Structure: the report is the page.** The page follows the leader's weekly report, the
    product's real core: *the meeting → attendance → what the group shared → submit*. The hero
-   shows the four steps, step 4 holds the working waitlist form, and a real report screen sits
-   beside them. The sections below follow the same order. (Chosen from three dealt structures;
+   walks through the first three steps beside a real report screen, with the waitlist form as
+   its own block below them (decision 13). The sections below follow the leader's side, then the
+   elders' side, each titled by what it says. (Chosen from three dealt structures;
    seed reference `seed:bf8664eef2a09d95`. The others were "one person's story" and "voices
    first"; parts of both are reused below.)
 3. **Spanish first.** Latin American churches are the primary audience; copy is written in Spanish
@@ -81,28 +82,40 @@ stage 1 (copy) next.
     Nicaragua than elsewhere. Every person named or pictured gives written permission knowing the
     page is public and indexed (kept privately, not in a repo). No children in photos; no house
     exteriors, street signs or anything that shows where a group meets.
+13. **The hero form is its own block.** Steps 1 to 3 of the report (*La reunión*, *Asistencia*,
+    *Lo que compartió el grupo*) walk through the report beside the phone; the waitlist form sits
+    right below them with its own short line, not as a fourth step. The step names don't appear
+    as section labels below the hero; each section gets a title that fits what it says.
+14. **One italic, in the H1 only.** *del domingo.* stays in italic Newsreader at weight 400, as
+    `web/docs/design/BRAND.md` allows for the one flourish. Every other heading on the page is
+    plain, and no other italic tails are added.
+15. **Three header links,** in page order: *Nuestra historia* · *Para líderes* · *Para pastores*.
+    No *Cómo funciona*: the hero already shows how it works.
 
 ## The page, top to bottom
 
-**Header.** Wordmark, links *Cómo funciona* · *Para líderes* · *Para pastores* · *Nuestra
-historia*, language switcher, CTA. No AI link.
+**Header.** Wordmark, links *Nuestra historia* · *Para líderes* · *Para pastores* (decision 15),
+language switcher, CTA. No AI link. Links show from 768px up, as today; they must fit on one line
+at 768 and 1024px in both languages.
 
 **Hero (first viewport).**
 - H1 kept: *"Ve lo que sucede más allá del domingo."* / *"See what's happening beyond Sunday."*
+  Only *del domingo.* / *beyond Sunday.* is italic, at weight 400 (decision 14).
 - One plain line instead of the pill badge: *En uso en Petra Managua* (the exact wording is
   Luis's call).
 - One short lead naming both levels: reporting on Tuesday night reminds the leader who hasn't
   come and what they were praying for; on Wednesday the elders see where they're needed.
 - The phone screen carries the *Datos de ejemplo* caption (decision 9).
-- The four report steps as a vertical list that doubles as the in-page outline (each links to
-  its section). Step 4, *Únete a la lista*, holds the working email form (today's
-  `WaitlistForm`, unchanged).
+- The first three report steps (*La reunión*, *Asistencia*, *Lo que compartió el grupo*) as a
+  short vertical walkthrough beside the phone, plain text, not links.
+- Right below them, the waitlist form as its own block with one short line (today's
+  `WaitlistForm`, `source="hero"`, unchanged) (decision 13).
 - Beside it, a phone showing the real *Nuevo reporte* screen: the "update what's pending" step
   once it ships (decision 11), otherwise step 1. This screenshot is the mobile LCP: `next/image`
   with `priority` and explicit `sizes`, about 60 KB as WebP or AVIF.
-- Below 768px: H1, lead, form, then the phone; the step list becomes a compact row of links.
+- Below 768px: H1, lead, form, then the phone, then the three steps. No row of links.
 
-**1 · La reunión: where this came from.** The founder story, now second on the page: Iglesia
+**1 · Nuestra historia: where this came from.** The founder story, now second on the page: Iglesia
 Petra, ten years as a leader and elder, the WhatsApp/Excel/Docs reports, Acts 6. Set as a signed
 first-person letter with a photo slot (Luis, or a Petra group). The headline comes from the
 story's own content, not a slogan. The current Problem section's content stays, rewritten with
@@ -111,7 +124,7 @@ who needed care goes unnoticed, not because leaders don't care but because they 
 doing their best with their own burdens (Luis's own "we sometimes let follow-up slip" already
 sets that tone). The two Problem panels go as a layout; their truth stays.
 
-**2 · Asistencia: an assistant for each group leader.** The heart of the page. Shown on the real
+**2 · Para líderes: an assistant for each group leader.** The heart of the page. Shown on the real
 screens, in the order a leader meets them while reporting:
 - *Una persona a la vez* ("the meeting, church on Sunday, and a note if something needs care")
   or *Lista rápida*.
@@ -128,7 +141,7 @@ Slot for leaders' testimonials with name and photo; this is where they carry mos
 Before writing this section's copy, check each claim against the current report flow in `web`
 (what is shown at report time today) so nothing planned is presented as built.
 
-**3 · Lo que compartió el grupo: for pastors and elders.** What reaches church leadership, told
+**3 · Para pastores: what reaches pastors and elders.** What reaches church leadership, told
 as the journey of one prayer request, one full-width band per step, each with its real screen
 and a day. The leader starts it and stays in it:
 1. Tuesday night: the leader adds it to the report.
@@ -192,7 +205,8 @@ reports" and "Weekly insights" cards. Eyebrow labels on at most two sections.
 0. **Before stage 1.** Merge the plan (landing PR #24 and this spec). In `web`, add one line at
    the top of `docs/design/BRAND.md` → *Marketing*: "Under revision, see
    `docs/specs/landing-redesign.md`", so no one builds from the pill eyebrow, floating mockups and
-   alternating bands it prescribes today. Settle the open decisions marked "before stage 1".
+   alternating bands it prescribes today. (The hero form, the italic and the header links were
+   settled on Dec 18: decisions 13 to 15.)
 1. **`landing`: copy first.** Spanish copy for every section, then English, in
    `messages/{es,en}.json`, as new keys beside the old ones (decision 10). Include `meta.title`,
    `meta.description` and `og.subline` (they still say "Reportes de grupos pequeños…" with em
@@ -219,7 +233,7 @@ reports" and "Weekly insights" cards. Eyebrow labels on at most two sections.
 ## Acceptance checks
 
 - Critique rerun at least 27/32, with heuristics 2 and 8 at 3 or more. Detector: no eyebrow on
-  every section, no icon tiles, no italic tails beyond what the open decision below allows.
+  every section, no icon tiles, no italic tail other than the H1's (decision 14).
 - At 390px, each language is at most about 8 phone screens tall.
 - Lighthouse mobile performance at least 86 (today 86 to 87), accessibility and SEO 100; checked at
   360, 390, 768, 1024 and 1440, both languages, keyboard and contrast.
@@ -234,17 +248,6 @@ reports" and "Weekly insights" cards. Eyebrow labels on at most two sections.
 
 ## Open decisions
 
-- **Before stage 1:** whether the form stays inside step 4 of the hero's list, and whether the
-  step labels (*La reunión*, *Asistencia*…) appear below the hero. The review suggests steps 1
-  to 3 as the walkthrough beside the phone, the form as its own block next to them, no step
-  labels below the hero, and on phones H1, lead, form, phone with no link row. It changes the
-  copy, so it can't wait for the first build of section 1.
-- **Before stage 1:** the italic tail on the H1 (*del domingo.*). The critique counts italic tails
-  as a template tell; `web/docs/design/BRAND.md` allows one italic word as the one flourish
-  (weight 400). Pick one and write it here.
-- The header links: four links plus the switcher and CTA may wrap at 768 to 1024px in Spanish, and
-  *Cómo funciona* has no section of its own. Three links (*Para líderes*, *Para pastores*,
-  *Nuestra historia*) is the review's suggestion.
 - The exact hero line about Petra.
 - Where Matthew 9:37–38 appears, if quoted: in the founder letter beside Acts 6, or as the close
   above the final form ("pray earnestly to the Lord of the harvest to send out laborers"). One
