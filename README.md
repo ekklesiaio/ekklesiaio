@@ -58,6 +58,7 @@ is the one place its status is kept, so it isn't repeated here.
 | [Prayer & follow-up](docs/specs/prayer-follow-up.md) | Threads on report sections, prayer pages |
 | [Report submitted emails](docs/specs/report-submitted-emails.md) | Emails to watchers when a report is submitted |
 | [Report reminder emails](docs/specs/report-reminder-emails.md) | Weekly reminder emails to small group leaders and co-leaders |
+| [Landing page redesign](docs/specs/landing-redesign.md) | The ekklesiaio.com home page rebuilt around the leader's report |
 | [Care and the care log](docs/specs/care.md) | Care follow-up and its log |
 | [For you](docs/specs/for-you.md) | The elder landing page split: For you, and Report status on its own route |
 | [Notifications](docs/specs/notifications.md) | In-app notification list, bell and Web Push for the three email kinds |
