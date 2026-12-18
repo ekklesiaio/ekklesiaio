@@ -203,7 +203,8 @@ reports" and "Weekly insights" cards. Eyebrow labels on at most two sections.
   group or home (decision 9).
 - **From Luis** (each one fills a slot; none blocks the release): photos of Luis and of a Petra
   group meeting; Pastor Hamilton's quote; leaders' testimonials with names and photos, with
-  written permission for each, kept privately. Francisco Morraz has agreed to share his comments (Luis, Dec 18).
+  written permission for each, kept privately. Francisco Morraz has agreed to share his comments, lightly cleaned up (no @ mention, accents)
+  and translated into English (Luis, Dec 18); his photo comes later.
 
 ## Implementation order
 
@@ -257,7 +258,5 @@ reports" and "Weekly insights" cards. Eyebrow labels on at most two sections.
   above the final form ("pray earnestly to the Lord of the harvest to send out laborers"). One
   place only, with each translation named and its copyright notice shown (RVR1960 in Spanish;
   the English translation is still to choose).
-- Francisco's quote as sent or lightly cleaned up (no @ mention, accents), and its English
-  translation, both with his OK.
 - Whether `docs/design/landing-page.dc.html` (the old approved design) is archived or kept as
   history.
