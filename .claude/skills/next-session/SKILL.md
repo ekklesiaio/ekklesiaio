@@ -20,4 +20,4 @@ The prompt, in this order, as one fenced block the user can paste:
 5. Browser checks go through the `browser-verifier` agent.
 6. What to report back for this workspace (new permission names, API type regeneration, token re-sync).
 
-Under 25 lines. No restating the spec, only pointing at it. Don't commit anything in this skill.
+Keep it short: point at the spec and handoff instead of restating them. Don't commit anything in this skill.

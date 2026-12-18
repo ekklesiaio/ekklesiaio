@@ -27,7 +27,7 @@ You never edit, commit, push or switch branches; use `git show`, `git diff`, `gi
      validation, authorization on every new route or action, secrets or personal data in logs or
      emails, and anything left behind (debug output, dead code, a placeholder comment the change
      should have replaced). Only report what you can point at with a concrete failing case.
-4. Report, most important first, under 30 lines:
+4. Report, most important first, as briefly as the findings allow (the main session triages from it):
    - Findings: `file:line` — what's wrong — the case that fails or what the spec says — severity
      (blocker: wrong behaviour or a broken contract; fix: should change before the PR; nit).
    - What the next repo must know (names, shapes, deviations), in a form `/next-session` can paste.

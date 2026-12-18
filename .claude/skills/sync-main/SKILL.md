@@ -31,6 +31,7 @@ handoff progress logs stay right, and GitHub marks the PR merged when its commit
    fast-forward, after asking). Never delete `main`.
 5. Handoff hashes: fast-forward keeps them, so only check: every hash in the progress logs of the handoffs
    these branches touched is on `main` (`git merge-base --is-ancestor <hash> main`). A missing one (an old
-   rebase merge) is fixed in one commit per repo ("Point the <feature> handoff at the merged commits"),
-   pushed straight to `main`.
+   rebase merge) is fixed in one commit per repo ("Point the <feature> handoff at the merged commits")
+   on a `chore/<feature>-handoff-hashes` branch, pushed with a PR (auth-server's `main` refuses a push
+   until CI's `check` passed). It merges with the next `/sync-main merge`.
 6. Report a table: repo, PRs merged, `main` at `<hash>`, branches deleted, hashes fixed, anything left alone and why.
