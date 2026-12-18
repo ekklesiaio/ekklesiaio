@@ -47,8 +47,8 @@ stage 1 (copy) next.
    (full name *Iglesia Bíblica Petra Managua*, decision 16)
    and Petra Carretera Sur (Pastor Hamilton confirmed Carretera Sur on Dec 18); a quote from Pastor Hamilton; testimonials from small-group leaders
    with real names and photos; photos of Luis and Petra groups. **One exists:** Francisco
-   Morraz's message about the elders' follow-up (in `landing/PRODUCT.md`, used in section 3 once
-   he agrees to its publication). The rest don't exist yet: the page ships without them and adds
+   Morraz's message about the elders' follow-up (in `landing/PRODUCT.md`, used in section 3; he
+   agreed to have it shared with his name, Luis, Dec 18). The rest don't exist yet: the page ships without them and adds
    them when they arrive (slots designed in, hidden when empty). Never draft a quote for anyone.
 7. **Voice: honest about weakness, with mercy.** The page names what really happens (reports
    arrive late or not at all, follow-up slips, someone who needed care goes unnoticed), as the
@@ -203,7 +203,7 @@ reports" and "Weekly insights" cards. Eyebrow labels on at most two sections.
   group or home (decision 9).
 - **From Luis** (each one fills a slot; none blocks the release): photos of Luis and of a Petra
   group meeting; Pastor Hamilton's quote; leaders' testimonials with names and photos, with
-  written permission for each (Francisco Morraz's first), kept privately.
+  written permission for each, kept privately. Francisco Morraz has agreed to share his comments (Luis, Dec 18).
 
 ## Implementation order
 
