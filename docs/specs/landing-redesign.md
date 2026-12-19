@@ -258,8 +258,10 @@ reports" and "Weekly insights" cards. Eyebrow labels on at most two sections.
   written permission on file.
 - A Playwright smoke test (listed as a follow-up in `landing/CLAUDE.md`): both forms submit on a
   preview, header links land on real sections, `/es` and `/en` render.
-- After launch: note `waitlist_submit` counts per `source` (hero, cta) before the branch merges and compare
-  four weeks after. Custom events need the Vercel Pro plan; check it's on.
+- After launch: count signups per `source` (hero, cta) and `status` in the `waitlist_signups` table for the
+  four weeks before the branch merges, and compare with the four weeks after (query in
+  `landing/docs/LANDING-REDESIGN.md`). The project stays on Vercel's Free plan, which records page views
+  but not custom events, so `waitlist_submit` gives no counts; its `track()` call stays (Luis, Dec 18).
 
 ## Open decisions
 
