@@ -185,7 +185,10 @@ pilot signup) so it can be added later without another layout pass.
 **Footer.** Unchanged.
 
 **Page budget.** About 6 screenshots per language across the whole page, and at 390px each
-language at most about 8 phone screens tall (today about 15, F17). If the journey in section 3
+language at most about 9.5 phone screens tall (was about 15, F17). The first budget was about 8;
+Luis raised it to 9.5 on Dec 18, 2026, because reaching 8 meant cutting the leaders' screenshot
+and the honest "not built yet" lines, and chose cuts that repeat other parts of the page instead
+(`landing/docs/LANDING-REDESIGN.md`, stage 5). If the journey in section 3
 doesn't fit, it becomes 4 steps in one band: Tuesday report; Wednesday *Para ti* and *Oración y
 seguimiento*; Thursday conversation and care; next Tuesday's update.
 
@@ -246,7 +249,7 @@ reports" and "Weekly insights" cards. Eyebrow labels on at most two sections.
 
 - Critique rerun at least 27/32, with heuristics 2 and 8 at 3 or more. Detector: no eyebrow on
   every section, no icon tiles, no italic tail other than the H1's (decision 14).
-- At 390px, each language is at most about 8 phone screens tall.
+- At 390px, each language is at most about 9.5 phone screens tall.
 - Lighthouse mobile performance at least 86 (today 86 to 87), accessibility and SEO 100; checked at
   360, 390, 768, 1024 and 1440, both languages, keyboard and contrast.
 - `npm run check:messages` passes; no `[ES TODO]` left.
